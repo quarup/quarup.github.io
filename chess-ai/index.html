@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Human-like chess AI · Quarup Barreirinhas</title>
+  <meta name="description" content="Projects on human-like chess models by Quarup Barreirinhas: interpretability of Maia-3, a stable value for it, and a channel of narrated amateur games built on both.">
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f9f9f7;
+      --surface: #fcfcfb;
+      --ink: #0b0b0b;
+      --ink-2: #52514e;
+      --muted: #898781;
+      --border: rgba(11, 11, 11, 0.10);
+      --accent: #2a78d6;
+      --accent-ink: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --page: #0d0d0d;
+        --surface: #1a1a19;
+        --ink: #ffffff;
+        --ink-2: #c3c2b7;
+        --muted: #898781;
+        --border: rgba(255, 255, 255, 0.10);
+        --accent: #3987e5;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 16px 48px; }
+    header.hero { margin-bottom: 8px; display: flex; align-items: center; gap: 18px; }
+    .avatar { width: 96px; height: 96px; border-radius: 16px; border: 1px solid var(--border); flex-shrink: 0; }
+    h1 { margin: 0; font-size: 1.9rem; }
+    .sub { color: var(--ink-2); margin: 4px 0 0; }
+    .sub a { color: var(--accent); text-decoration: none; }
+    .sub a:hover { text-decoration: underline; }
+    h2 {
+      font-size: 1.05rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 32px 0 10px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+    .card .in { padding: 16px 20px 18px; }
+    .card h3 { margin: 0 0 4px; font-size: 1.2rem; }
+    .card p { margin: 4px 0 12px; color: var(--ink-2); }
+    .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 10px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .src {
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 10px;
+    }
+    .src:hover { border-color: var(--accent); }
+    .lang { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+    .plat {
+      color: var(--ink-2);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+    .row.chips { margin-top: 10px; gap: 8px; }
+    .lang::before {
+      content: "";
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--dot, var(--muted));
+      margin-right: 5px;
+    }
+    /* Featured app: pictures on the sky, text beside them. */
+    .feature { display: grid; grid-template-columns: 1fr 1fr; }
+    .feature .pic {
+      background: linear-gradient(180deg, #5db7e8, #8ccbe9 70%, #b9e0bf);
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+      align-content: center;
+    }
+    .feature .pic img { border-radius: 8px; border: 4px solid #fff; box-shadow: 0 8px 20px rgba(21, 56, 77, 0.25); }
+    .feature .pic .lockup { border: 0; box-shadow: none; width: 80%; margin: 0 auto 4px; }
+    .feature .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .feature .shots img { border-width: 3px; }
+    /* Browser demos: thumbnail beside the text. */
+    .demo { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+    .demo img { width: calc(100% - 16px); margin: 16px 0 16px 16px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
+    .demo.top { align-items: start; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+    .grid .card { margin: 0; display: flex; flex-direction: column; }
+    .grid .card .in { flex: 1; display: flex; flex-direction: column; }
+    .grid .card p { flex: 1; font-size: 0.95rem; }
+    .grid h3 { font-size: 1.05rem; }
+    .meta-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .year { color: var(--muted); font-size: 0.85rem; }
+    .placeholder { background: #0f1b2a; color: #dfe8f0; aspect-ratio: 16 / 10; display: grid; place-items: center; font-size: 56px; }
+    footer { color: var(--muted); font-size: 0.85rem; max-width: 760px; margin: 0 auto; padding: 0 16px 40px; }
+    @media (max-width: 620px) {
+      .feature, .demo { grid-template-columns: 1fr; }
+      .demo img { width: calc(100% - 32px); margin: 16px 16px 0; }
+    }
+    .lb[hidden]{display:none}
+    .lb{position:fixed;inset:0;background:rgba(10,14,20,.88);display:grid;place-items:center;padding:24px;z-index:50;cursor:zoom-out}
+    .lb img{max-width:min(96vw,1400px);max-height:92vh;width:auto;height:auto;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+    img.zoom{cursor:zoom-in}
+    img.zoom:focus-visible{outline:3px solid #f0a21b;outline-offset:3px}
+  
+    /* This page */
+    .lede { font-size: 1.08rem; color: var(--ink); margin: 18px 0 6px; }
+    .lede + p { color: var(--ink-2); margin: 6px 0 0; }
+    .back { color: var(--accent); text-decoration: none; font-size: 0.95rem; }
+    .back:hover { text-decoration: underline; }
+    .step { color: var(--muted); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 4px; }
+    .card ul { margin: 6px 0 14px; padding-left: 20px; color: var(--ink-2); }
+    .card li { margin: 5px 0; }
+    .card li strong, .card p strong { color: var(--ink); }
+    .wide { background: #fff; border-bottom: 1px solid var(--border); }
+    .wide img { margin: 0 auto; }
+    .wide.film img { width: min(100%, 520px); }
+    .toc { margin: 8px 0 0; padding-left: 22px; color: var(--ink-2); }
+    .toc li { margin: 4px 0; }
+    .toc a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .toc a:hover { text-decoration: underline; }
+    .note { color: var(--muted); font-size: 0.9rem; margin: 28px 0 0; }
+    .note a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+<main>
+  <p><a class="back" href="../">← All projects</a></p>
+  <header class="hero">
+    <img class="avatar" src="../quarup.png" alt="Portrait of Quarup" width="96" height="96">
+    <div>
+      <h1>Human-like chess AI</h1>
+      <p class="sub">Quarup Barreirinhas · <a href="https://www.linkedin.com/in/quarup/">LinkedIn</a> · <a href="https://github.com/quarup">GitHub</a></p>
+    </div>
+  </header>
+
+  <p class="lede">Chess engines have been defeating humans at superhuman levels for many years. The more interesting frontier today is models that aim to be more human-like.</p>
+
+  <p>In these projects, I use <a class="back" href="https://arxiv.org/abs/2605.19091">Maia-3</a>, the human-like chess transformer from the University of Toronto CSSLab:</p>
+  <ul class="toc">
+    <li><a href="#understanding">Understanding the model's decisions</a> with mechanistic interpretability</li>
+    <li><a href="#improving">Improving the model's value predictions</a> with Stable Value</li>
+    <li><a href="#narrating">Narrating real chess games</a>: Epic Chess Battles on YouTube</li>
+  </ul>
+
+  <h2 id="understanding">Understanding the model</h2>
+  <div class="card">
+    <div class="wide film"><img src="img/information_flow.gif" alt="An animation of a chess board. Arrows between squares and coloured squares build up over the eight blocks of the transformer, ending with three arrows into the square where a knight forks king and queen." width="792" height="1005"></div>
+    <div class="in">
+      <h3>Mechanistic interpretability of Maia-3</h3>
+      <p>Thirteen notebooks that open the model up, each built around one technique and runnable on a laptop: probes, activation patching, attention analysis, sparse autoencoders, transcoders, attribution graphs, and a map of how information moves between squares on the way to a move (above).</p>
+      <ul>
+        <li><strong>A fork is assembled in three steps.</strong> The model's reasons for a knight fork reach the knight's destination square one at a time, in three different blocks, and the last of them is a single attention edge from the queen's square.</li>
+        <li><strong>The right move, for a different reason.</strong> At a 2500 rating the model declines a pawn that it takes at 1300. Taking it allows a mate in four, but four independent checks show that is not why the model declines.</li>
+        <li><strong>The activations mark mates the model does not play.</strong> On mates that human players missed in real games, a small probe on the activations picks a mating move in 62% of positions; the model's own move does in 38% to 40%.</li>
+      </ul>
+      <div class="row">
+        <a class="btn" href="https://github.com/quarup/maia3-interp">Repository</a>
+        <a class="src" href="https://github.com/quarup/maia3-interp/blob/main/notebooks/concepts/13_information_flow.ipynb">The information-flow notebook</a>
+        <span class="lang" style="--dot:#da5b0b">Jupyter Notebook</span>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="improving">Improving the model</h2>
+  <div class="card">
+    <div class="wide"><img class="zoom" src="img/stable_value.png" alt="One stretch of a level game, move by move. Maia-3's estimate of White's chances zig-zags by up to 24 points from one move to the next; Stable Value stays within 2 points of 50 percent." width="1462" height="646" loading="lazy"></div>
+    <div class="in">
+      <h3>A stable value for Maia-3</h3>
+      <p>Maia-3 also predicts who will win, and that estimate jumps from one move to the next: it favours whoever is to move, so a player can make a neutral move and see their chances drop by 20 points. Stable Value removes the zig-zag by combining the previous move's estimate with a short walk through the likely next moves.</p>
+      <ul>
+        <li><strong>About ten times steadier.</strong> On the 79M model the one-move step width falls from 16.1 to 1.5 points, and the estimate also becomes slightly more accurate against how games ended.</li>
+        <li><strong>Many alternatives tried and reported.</strong> Fine-tuning the whole model, retraining the value head and larger smoothing networks all did worse than a 707-parameter correction plus a small search.</li>
+      </ul>
+      <div class="row">
+        <a class="btn" href="https://github.com/quarup/maia3-stable-value">Repository</a>
+        <span class="lang" style="--dot:#3572a5">Python</span>
+      </div>
+    </div>
+  </div>
+
+  <h2 id="narrating">Narrating real chess games</h2>
+  <div class="card demo top">
+    <a href="https://www.youtube.com/watch?v=EuzhkWX4s_0"><img src="https://img.youtube.com/vi/EuzhkWX4s_0/hqdefault.jpg" alt="Thumbnail of the video A Dangerous Trade: 1300 ELO Chess Battle" width="480" height="360" loading="lazy"></a>
+    <div class="in">
+      <h3>Epic Chess Battles</h3>
+      <p>A YouTube channel of narrated amateur games: two commentators, a puzzle for the viewer, and commentary pitched at the players' own level. The narration is written from verified board facts and from what Maia-3 says players at that rating would do, so "a 1300 finds a move most 2000s miss" is a measured claim. It builds on both projects above.</p>
+      <div class="row">
+        <a class="btn" href="https://www.youtube.com/watch?v=EuzhkWX4s_0">Watch an episode</a>
+        <a class="src" href="https://www.youtube.com/channel/UC6TGoGewSaOglwK3XqqLcNQ">The channel</a>
+        <span class="lang" style="--dot:#3572a5">Python</span>
+      </div>
+    </div>
+  </div>
+
+  <h2>Earlier</h2>
+  <div class="card">
+    <div class="in">
+      <div class="meta-row"><h3>ChessMind AI</h3><span class="year">2026</span></div>
+      <p>A chess opponent you describe in plain language ("aggressively use your queen") on top of Stockfish. Each bot is a character that chats about the game. This is where the question of human-like play started for me.</p>
+      <div class="row"><a class="src" href="https://github.com/quarup/chess_mind_ai">Source</a><span class="lang" style="--dot:#3572a5">Python</span></div>
+    </div>
+  </div>
+
+  <p class="note">These projects are independent work, not affiliated with the University of Toronto CSSLab. I use Claude Code as a research and coding assistant on them. I choose the questions, direct the experiments and review the results. None of this work is peer-reviewed; corrections are welcome, by a GitHub issue or on <a href="https://www.linkedin.com/in/quarup/">LinkedIn</a>.</p>
+</main>
+<footer>© 2026 Quarup Barreirinhas</footer>
+<div class="lb" id="lb" hidden><img alt=""></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), im=lb.querySelector('img');
+  function open(el){im.src=el.dataset.full||el.currentSrc||el.src;im.alt=el.alt||'';lb.hidden=false;document.body.style.overflow='hidden';}
+  function close(){lb.hidden=true;im.removeAttribute('src');document.body.style.overflow='';}
+  document.querySelectorAll('img.zoom').forEach(function(el){
+    el.setAttribute('tabindex','0'); el.setAttribute('role','button');
+    el.addEventListener('click',function(){open(el);});
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(el);}});
+  });
+  lb.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close();});
+})();
+</script>
+</body>
+</html>

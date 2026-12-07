@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Quarup · Projects</title>
-  <meta name="description" content="Things Quarup builds for fun: Math City, a math game for kids; German practice apps for Gymi prep; augmented-reality rugs; a prompt-configurable chess opponent.">
-  <meta property="og:title" content="Quarup · Projects">
-  <meta property="og:description" content="Things I build for fun: Math City, Gymi Leitstern, Gymi Fehlerwörter, Augmented Reality Rugs, ChessMind AI.">
+  <title>Quarup Barreirinhas · Projects</title>
+  <meta name="description" content="Projects by Quarup Barreirinhas: research on human-like chess AI; Math City, a math game for kids; German practice apps for Gymi prep; augmented-reality rugs.">
+  <meta property="og:title" content="Quarup Barreirinhas · Projects">
+  <meta property="og:description" content="Human-like chess AI research, Math City, Gymi Leitstern, Gymi Fehlerwörter, Augmented Reality Rugs.">
   <meta property="og:image" content="https://quarup.github.io/img/city_day.jpg">
   <meta name="theme-color" content="#f9f9f7">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
@@ -122,6 +122,7 @@
     /* Browser demos: thumbnail beside the text. */
     .demo { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
     .demo img { width: calc(100% - 16px); margin: 16px 0 16px 16px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
+    .demo.top { align-items: start; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
     .grid .card { margin: 0; display: flex; flex-direction: column; }
     .grid .card .in { flex: 1; display: flex; flex-direction: column; }
@@ -147,10 +148,34 @@
   <header class="hero">
     <img class="avatar" src="quarup.png" alt="Portrait of Quarup" width="96" height="96">
     <div>
-      <h1>Quarup</h1>
-      <p class="sub">Things I build for fun · <a href="https://github.com/quarup">github.com/quarup</a></p>
+      <h1>Quarup Barreirinhas</h1>
+      <p class="sub"><a href="https://www.linkedin.com/in/quarup/">LinkedIn</a> · <a href="https://github.com/quarup">GitHub</a></p>
     </div>
   </header>
+
+  <h2>Research</h2>
+  <div class="card demo top">
+    <a href="chess-ai/"><img src="chess-ai/img/information_flow.jpg" alt="A chess board with three arrows into the square where a knight forks king and queen: the information the model's move depends on" width="729" height="734" style="aspect-ratio:auto;object-fit:contain;background:#fff"></a>
+    <div class="in">
+      <h3>Human-like chess AI</h3>
+      <p>How does a neural network that plays like a person decide on a move? Interpretability research on the Maia-3 chess transformer, a steadier win-chance estimate for it, and a channel of narrated games built on both.</p>
+      <div class="row">
+        <a class="btn" href="chess-ai/">Read more</a>
+        <a class="src" href="https://github.com/quarup/maia3-interp">Source</a>
+      </div>
+    </div>
+  </div>
+  <div class="card demo top">
+    <a href="https://www.youtube.com/watch?v=EuzhkWX4s_0"><img src="https://img.youtube.com/vi/EuzhkWX4s_0/hqdefault.jpg" alt="Thumbnail of the video A Dangerous Trade: 1300 ELO Chess Battle" width="480" height="360" loading="lazy"></a>
+    <div class="in">
+      <h3>Epic Chess Battles</h3>
+      <p>A YouTube channel of narrated amateur chess games, with commentary pitched at the players' own level and built on what a human-like model says players at that rating would do.</p>
+      <div class="row">
+        <a class="btn" href="https://www.youtube.com/watch?v=EuzhkWX4s_0">Watch an episode</a>
+        <a class="src" href="https://www.youtube.com/channel/UC6TGoGewSaOglwK3XqqLcNQ">YouTube channel</a>
+      </div>
+    </div>
+  </div>
 
   <h2>Apps</h2>
   <div class="card feature">
