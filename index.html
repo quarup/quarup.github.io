@@ -123,6 +123,7 @@
     .demo { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
     .demo img { width: calc(100% - 16px); margin: 16px 0 16px 16px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
     .demo.top { align-items: start; }
+    .demo img.whole { aspect-ratio: auto; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
     .grid .card { margin: 0; display: flex; flex-direction: column; }
     .grid .card .in { flex: 1; display: flex; flex-direction: column; }
@@ -158,7 +159,7 @@
     <a href="chess-ai/"><img src="chess-ai/img/information_flow.jpg" alt="A chess board with three arrows into the square where a knight forks king and queen: the information the model's move depends on" width="729" height="734" style="aspect-ratio:auto;object-fit:contain;background:#fff"></a>
     <div class="in">
       <h3>Human-like chess AI</h3>
-      <p>How does a neural network that plays like a person decide on a move? Interpretability research on the Maia-3 chess transformer, a steadier win-chance estimate for it, and a channel of narrated games built on both.</p>
+      <p>How does a neural network that plays like a person decide on a move? Interpretability research on the Maia-3 chess transformer, and a steadier win-chance estimate for it.</p>
       <div class="row">
         <a class="btn" href="chess-ai/">Read more</a>
         <a class="src" href="https://github.com/quarup/maia3-interp">Interpretability</a>
@@ -167,7 +168,7 @@
     </div>
   </div>
   <div class="card demo top">
-    <a href="https://www.youtube.com/watch?v=EuzhkWX4s_0"><img src="https://img.youtube.com/vi/EuzhkWX4s_0/hqdefault.jpg" alt="Thumbnail of the video A Dangerous Trade: 1300 ELO Chess Battle" width="480" height="360" loading="lazy"></a>
+    <a href="https://www.youtube.com/watch?v=EuzhkWX4s_0"><img src="chess-ai/img/epic_chess_battles.jpg" class="whole" alt="A frame of the video A Dangerous Trade: the board, the win-chance chart, the commentator's line, and how likely the move is at four ratings" width="480" height="272" loading="lazy"></a>
     <div class="in">
       <h3>Epic Chess Battles</h3>
       <p>Real chess games between everyday players, narrated as epic battles, with a new one every week. I built the system that finds, researches and narrates them: Maia-3 works out how players at each rating think, Stockfish checks the moves, and I pick every game and edit every script.</p>

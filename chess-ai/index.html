@@ -118,6 +118,7 @@
     .demo { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
     .demo img { width: calc(100% - 16px); margin: 16px 0 16px 16px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); }
     .demo.top { align-items: start; }
+    .demo img.whole { aspect-ratio: auto; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
     .grid .card { margin: 0; display: flex; flex-direction: column; }
     .grid .card .in { flex: 1; display: flex; flex-direction: column; }
@@ -217,7 +218,7 @@
   <h2 id="narrating">Narrating real chess games</h2>
   <div class="card">
     <div class="demo top">
-      <a href="https://www.youtube.com/watch?v=EuzhkWX4s_0"><img src="https://img.youtube.com/vi/EuzhkWX4s_0/hqdefault.jpg" alt="Thumbnail of the video A Dangerous Trade: 1300 ELO Chess Battle" width="480" height="360" loading="lazy"></a>
+      <a href="https://www.youtube.com/watch?v=EuzhkWX4s_0"><img src="img/epic_chess_battles.jpg" class="whole" alt="A frame of the video A Dangerous Trade: the board, the win-chance chart, the commentator's line, and how likely the move is at four ratings" width="480" height="272" loading="lazy"></a>
       <div class="in">
         <h3>Epic Chess Battles</h3>
         <p>Real chess games between everyday players, narrated as epic battles on YouTube, with a new one every week. Two commentators, Max and Vera, call one game per video at ratings from about 900 to 2000: what each player was going for, the idea behind every move, and a puzzle to solve before the players do.</p>
